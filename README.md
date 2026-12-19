@@ -1,0 +1,1 @@
+![ResolveAI CI](https://github.com/KousalyaBanda/ResolveAI/actions/workflows/ci.yml/badge.svg)
