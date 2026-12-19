@@ -154,30 +154,6 @@ def get_authorized_incident(incident_id: int, db: Session, current_user: models.
     return incident
 
 
-def refresh_classification(incident, db):
-
-    result = hybrid_analyze_incident(
-        incident.title, incident.description, incident.error_log or ""
-    )
-
-    incident.category = result["category"]
-
-    # Remove previous automated recommendations
-    db.query(models.Solution).filter(
-        models.Solution.incident_id == incident.id,
-        models.Solution.source.in_(["rule_based", "machine_learning", "hybrid"]),
-    ).delete(synchronize_session=False)
-
-    # Store updated recommendation
-    solution = models.Solution(
-        incident_id=incident.id,
-        suggestion=result["suggestion"],
-        source=result["source"],
-    )
-
-    db.add(solution)
-
-
 # ==============================
 # AUTOMATIC RECLASSIFICATION
 # ==============================

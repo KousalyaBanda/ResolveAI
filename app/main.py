@@ -1,3 +1,4 @@
+import logging
 import os
 from pathlib import Path
 
@@ -8,10 +9,8 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
-import logging
-
-from app.logging_config import configure_logging
 from app.database import Base, engine, get_db
+from app.logging_config import configure_logging
 from app.routers import (
     analysis,
     analytics,

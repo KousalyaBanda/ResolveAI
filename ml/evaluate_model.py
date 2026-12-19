@@ -80,7 +80,7 @@ def evaluate_model():
     # INCORRECT PREDICTIONS
     # ==============================
 
-    incorrect = results[results["Correct"] == False]
+    incorrect = results[~results["Correct"]]
 
     print("\nIncorrect Predictions:")
 

@@ -1,6 +1,4 @@
-# ==============================
-# INCIDENT CLASSIFICATION RULES
-# ==============================
+import re
 
 RULES = [
     {
@@ -149,7 +147,6 @@ RULES = [
         ),
     },
 ]
-import re
 
 
 def keyword_exists(keyword, text):
