@@ -1,0 +1,91 @@
+text,category
+ModuleNotFoundError no module named fastapi,Dependency Error
+Invalid JSON request body received,API Error
+Server process terminated unexpectedly,Server Error
+FileNotFoundError configuration file missing,File Error
+MySQL connection failed due to invalid credentials,Database Error
+REST API response format is invalid,API Error
+Remote host unreachable due to routing failure,Network Error
+JavaScript TypeError cannot read properties of null,Frontend Error
+JWT access token has expired,Authentication Error
+Application cannot find pandas module,Dependency Error
+High CPU usage detected in application process,Performance Issue
+Firewall blocked outgoing network connection,Network Error
+Application service unavailable after deployment,Server Error
+Application throughput decreased under heavy load,Performance Issue
+HTTP 401 unauthorized request,Authentication Error
+Unable to establish SQLAlchemy database session,Database Error
+Password verification failed during authentication,Authentication Error
+Request payload contains invalid data types,API Error
+Dependency resolution failed during pip installation,Dependency Error
+CSS stylesheet failed to load,Frontend Error
+Invalid file path specified,File Error
+Browser interface does not update after API response,Frontend Error
+File does not exist at specified location,File Error
+Connection timeout while accessing remote service,Network Error
+Connection refused by remote host,Network Error
+User login failed due to incorrect password,Authentication Error
+Dashboard layout broken on mobile screen,Frontend Error
+DOM element not found by JavaScript,Frontend Error
+DNS resolution failed for requested hostname,Network Error
+Uploaded file cannot be accessed,File Error
+Unable to execute query because database is unavailable,Database Error
+Frontend form fails to display validation message,Frontend Error
+Database transaction failed during commit,Database Error
+Python dependency version conflict detected,Dependency Error
+Installed package version is incompatible,Dependency Error
+Authentication token signature verification failed,Authentication Error
+Package installation failed due to incompatibility,Dependency Error
+Unable to reach destination server over network,Network Error
+Foreign key constraint violation in database,Database Error
+Unable to create file in target folder,File Error
+API route does not exist,API Error
+Protected endpoint accessed without bearer token,Authentication Error
+Request processing takes longer than expected,Performance Issue
+Incorrect HTTP method used for endpoint,API Error
+HTTP 502 bad gateway returned by proxy,Server Error
+Invalid authentication credentials provided,Authentication Error
+Required API request parameter is missing,API Error
+Database table does not exist,Database Error
+User session expired and login is required,Authentication Error
+Network packet loss detected,Network Error
+Database connection pool exhausted,Database Error
+Excessive memory usage causes performance degradation,Performance Issue
+Duplicate primary key error while inserting record,Database Error
+HTML button click event is not working,Frontend Error
+Socket connection reset by peer,Network Error
+Application response time is extremely slow,Performance Issue
+CPU utilization remains high during normal operation,Performance Issue
+Backend service failed to start,Server Error
+Required library is not installed,Dependency Error
+HTTP 500 internal server error,Server Error
+Virtual environment missing required dependencies,Dependency Error
+Browser console reports undefined property,Frontend Error
+System response latency increased significantly,Performance Issue
+HTTP 403 forbidden resource access,Authentication Error
+Application cannot locate requested document,File Error
+ImportError unable to import required package,Dependency Error
+Backend worker process stopped responding,Server Error
+Python library missing during application startup,Dependency Error
+Configuration file could not be opened,File Error
+Web server failed to handle incoming requests,Server Error
+Network connection unexpectedly disconnected,Network Error
+Database query execution is unusually slow,Performance Issue
+Server encountered an unhandled exception,Server Error
+Chart.js graph is not rendering,Frontend Error
+Operating system denied file read access,File Error
+Internet connectivity interrupted during request,Network Error
+API rejected malformed request with status 400,API Error
+OperationalError 1045 access denied for database user,Database Error
+Application server crashed unexpectedly,Server Error
+API endpoint returned 404 not found,API Error
+SQL query failed because of invalid syntax,Database Error
+HTTP 422 request validation failed,API Error
+Application running out of available memory,Performance Issue
+Unable to write output file to directory,File Error
+Memory leak causes increasing resource consumption,Performance Issue
+HTTP 405 method not allowed,API Error
+JavaScript ReferenceError variable is not defined,Frontend Error
+Permission denied while opening file,File Error
+Access denied because user lacks permission,Authentication Error
+HTTP 503 service unavailable,Server Error

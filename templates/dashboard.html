@@ -1,0 +1,748 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">Resolve<span>AI</span></h2>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav class="sidebar-nav">
+
+            <button class="nav-item active"
+                    data-view="overview">
+                ▦ Overview
+            </button>
+
+            <button class="nav-item"
+                    data-view="incidents">
+                ☷ All Incidents
+            </button>
+
+            <button class="nav-item"
+                    id="reportNav">
+                ＋ Report Incident
+            </button>
+            <button class="nav-item"
+                    data-view="analytics">
+
+                ▥ Analytics
+
+            </button>
+            <button class="nav-item"
+                    data-view="profile">
+                ◉ My Profile
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-user">
+
+                <div class="avatar" id="userAvatar">U</div>
+
+                <div>
+                    <h4 id="sidebarName">Loading...</h4>
+                    <p id="sidebarRole"></p>
+                </div>
+
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <p class="eyebrow">DEVELOPER WORKSPACE</p>
+
+                <h1 id="pageTitle">Incident Overview</h1>
+
+                <p class="muted" id="welcome">
+                    Loading your workspace...
+                </p>
+            </div>
+
+            <button id="newIncidentBtn"
+                    class="action-btn">
+                + New Incident
+            </button>
+
+        </header>
+
+        <p id="dashboardMessage"
+           class="message"
+           role="alert"></p>
+
+
+        <!-- STATISTICS -->
+
+        <section id="statsSection" class="stats-grid">
+
+            <div class="stat-card">
+
+                <p>Total Incidents</p>
+
+                <h2 id="totalCount" class="blue">0</h2>
+
+                <span>All reported incidents</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Open Incidents</p>
+
+                <h2 id="openCount" class="yellow">0</h2>
+
+                <span>Awaiting resolution</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Resolved Incidents</p>
+
+                <h2 id="resolvedCount" class="green">0</h2>
+
+                <span>Successfully resolved</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <p>Critical Incidents</p>
+
+                <h2 id="criticalCount" class="red">0</h2>
+
+                <span>All critical severity records</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- INCIDENT TABLE -->
+
+        <section id="incidentsSection"
+                 class="content-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <h2>All Incidents</h2>
+
+                    <p class="muted" id="resultCount">
+                        Loading incidents...
+                    </p>
+                </div>
+
+                <button id="refreshBtn"
+                        class="secondary-btn">
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTERS -->
+
+            <div class="filter-bar">
+
+                <input type="search"
+                       id="searchInput"
+                       aria-label="Search incidents"
+                       placeholder="Search incidents...">
+
+                <select id="severityFilter"
+                        aria-label="Filter by severity">
+
+                    <option value="">All Severities</option>
+                    <option>Low</option>
+                    <option>Medium</option>
+                    <option>High</option>
+                    <option>Critical</option>
+
+                </select>
+
+                <select id="statusFilter"
+                        aria-label="Filter by status">
+
+                    <option value="">All Statuses</option>
+                    <option>Open</option>
+                    <option>In Progress</option>
+                    <option>Resolved</option>
+                    <option>Closed</option>
+
+                </select>
+
+                <button id="clearFiltersBtn"
+                        class="secondary-btn">
+                    Clear
+                </button>
+
+            </div>
+
+
+            <!-- DYNAMIC TABLE -->
+
+            <div class="table-wrapper">
+
+                <table class="incident-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Incident Title</th>
+                            <th>Category</th>
+                            <th>Severity</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="incidentTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+        
+<!-- ANALYTICS SECTION -->
+
+<section id="analyticsSection" hidden>
+
+    <div class="analytics-toolbar">
+
+        <div>
+            <h2>Incident Analytics</h2>
+
+            <p class="muted">
+                Monitor incident activity and performance.
+            </p>
+        </div>
+
+        <select id="analyticsDays"
+                aria-label="Reporting period">
+
+            <option value="7">Last 7 Days</option>
+
+            <option value="14">Last 14 Days</option>
+
+            <option value="30">Last 30 Days</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- RESOLUTION SUMMARY -->
+
+    <div class="analytics-summary">
+
+        <div class="stat-card">
+
+            <p>Resolution Rate</p>
+
+            <h2 id="resolutionRate"
+                class="green">0%</h2>
+
+            <div class="resolution-track">
+
+                <div id="resolutionProgress"
+                     class="resolution-fill"></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>In Progress</p>
+
+            <h2 id="inProgressCount"
+                class="yellow">0</h2>
+
+            <span>Currently being investigated</span>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>Closed Incidents</p>
+
+            <h2 id="closedCount"
+                class="blue">0</h2>
+
+            <span>Incidents marked as closed</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHARTS -->
+
+    <div class="analytics-grid">
+
+        <div class="chart-card">
+
+            <h3>Severity Distribution</h3>
+
+            <div class="chart-container">
+
+                <canvas id="severityChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <div class="chart-card">
+
+            <h3>Status Distribution</h3>
+
+            <div class="chart-container">
+
+                <canvas id="statusChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+        <div class="chart-card trend-card">
+
+            <h3>Daily Incident Trend</h3>
+
+            <p class="muted">
+                Number of incidents reported each day
+            </p>
+
+            <div class="chart-container">
+
+                <canvas id="trendChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- PROFILE SECTION -->
+
+        <section id="profileSection"
+                 class="content-panel"
+                 hidden>
+
+            <h2>My Profile</h2>
+
+            <div class="profile-details">
+
+                <p>Full Name</p>
+                <h3 id="profileName"></h3>
+
+                <p>Email Address</p>
+                <h3 id="profileEmail"></h3>
+
+                <p>Account Role</p>
+                <h3 id="profileRole"></h3>
+
+                <p>Account ID</p>
+                <h3 id="profileId"></h3>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- CREATE / EDIT INCIDENT MODAL -->
+
+<dialog id="incidentModal" class="modal">
+
+    <div class="modal-header">
+
+        <h2 id="modalTitle">Report Incident</h2>
+
+        <button id="closeModalBtn"
+                class="close-btn"
+                type="button"
+                aria-label="Close">
+            &times;
+        </button>
+
+    </div>
+
+    <form id="incidentForm">
+
+        <input type="hidden" id="incidentId">
+
+        <div class="form-group">
+
+            <label for="incidentTitle">Incident Title</label>
+
+            <input type="text"
+                   id="incidentTitle"
+                   minlength="3"
+                   maxlength="200"
+                   placeholder="Example: Database connection failed"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="incidentDescription">
+                Description
+            </label>
+
+            <textarea id="incidentDescription"
+                      rows="4"
+                      minlength="5"
+                      placeholder="Describe the issue..."
+                      required></textarea>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="incidentLog">
+                Error Log (Optional)
+            </label>
+
+            <textarea id="incidentLog"
+                      rows="3"
+                      placeholder="Paste your error log here..."></textarea>
+
+        </div>
+
+        
+<!-- INTELLIGENT INCIDENT ANALYSIS -->
+
+<button type="button"
+        id="analyzeBtn"
+        class="analyze-btn">
+
+    ✦ Analyze Incident
+
+</button>
+
+
+
+<div id="analysisResult" class="analysis-result" hidden>
+
+    <h3>✦ Intelligent Incident Analysis</h3>
+
+    <!-- Final Classification -->
+
+    <div class="final-classification">
+
+        <p class="analysis-label">
+            Final Detected Category
+        </p>
+
+        <h2 id="detectedCategory"></h2>
+
+        <span id="classificationSource"
+              class="classification-source">
+        </span>
+
+    </div>
+
+
+    <!-- Hybrid Classification Details -->
+
+    <div class="hybrid-analysis-grid">
+
+        <div class="hybrid-analysis-card">
+
+            <p class="analysis-label">
+                Rule-Based Prediction
+            </p>
+
+            <p id="ruleCategory"></p>
+
+        </div>
+
+
+        <div class="hybrid-analysis-card">
+
+            <p class="analysis-label">
+                ML Prediction
+            </p>
+
+            <p id="mlCategory"></p>
+
+        </div>
+
+
+        <div class="hybrid-analysis-card">
+
+            <p class="analysis-label">
+                ML Probability Score
+            </p>
+
+            <h3 id="mlConfidence"></h3>
+
+            <div class="ml-confidence-track">
+
+                <div id="mlConfidenceBar"
+                     class="ml-confidence-bar">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hybrid-analysis-card">
+
+            <p class="analysis-label">
+                Recommended Severity
+            </p>
+
+            <h3 id="recommendedSeverity"></h3>
+
+        </div>
+
+    </div>
+
+
+    <!-- ML Availability -->
+
+    <p id="mlAvailability"
+       class="ml-availability">
+    </p>
+
+
+    <!-- Decision Explanation -->
+
+    <p class="analysis-label">
+        Decision Explanation
+    </p>
+
+    <div id="decisionReason"
+         class="decision-reason">
+    </div>
+
+
+    <!-- Matched Keywords -->
+
+    <p class="analysis-label">
+        Matched Keywords
+    </p>
+
+    <div id="matchedKeywords"
+         class="keyword-list">
+    </div>
+
+
+    <!-- Category Probabilities -->
+
+    <div class="probability-section">
+
+        <h4>Category Probabilities</h4>
+
+        <div id="categoryProbabilities"></div>
+
+        <p class="probability-note">
+            ML probabilities are estimated model scores,
+            not guaranteed prediction accuracy.
+        </p>
+
+    </div>
+
+
+    <!-- Suggested Solution -->
+
+    <p class="analysis-label">
+        Suggested Solution
+    </p>
+
+    <p id="suggestedSolution"></p>
+
+
+    <!-- Apply Recommended Severity -->
+
+    <button type="button"
+            id="applySeverityBtn"
+            class="apply-severity-btn">
+
+        Apply Recommended Severity
+
+    </button>
+
+
+<!-- INTELLIGENT TROUBLESHOOTING -->
+
+<div class="troubleshooting-wrapper">
+
+    <button
+        type="button"
+        id="getRecommendationsBtn"
+        class="recommendation-btn">
+
+        ✦ Get Troubleshooting Guide
+
+    </button>
+
+    <p id="recommendationMessage"
+       class="recommendation-message">
+    </p>
+
+    <div id="troubleshootingResult"
+         class="troubleshooting-result"
+         hidden>
+    </div>
+
+</div>
+
+<!-- HISTORICAL INCIDENT RETRIEVAL -->
+
+<div class="historical-wrapper">
+
+    <button
+        type="button"
+        id="searchHistoryBtn"
+        class="recommendation-btn">
+
+        Search Similar Historical Incidents
+
+    </button>
+
+    <p id="historyMessage"
+       class="recommendation-message">
+    </p>
+
+    <div id="historicalResult"
+         class="historical-result"
+         hidden>
+    </div>
+
+</div>
+
+
+</div>
+
+        <div class="form-group">
+
+            <label for="incidentSeverity">Severity</label>
+
+            <select id="incidentSeverity">
+
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+                <option>Critical</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group" id="statusGroup" hidden>
+
+            <label for="incidentStatus">Status</label>
+
+            <select id="incidentStatus">
+
+                <option>Open</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+                <option>Closed</option>
+
+            </select>
+
+        </div>
+
+        <p id="formMessage"
+           class="message"
+           role="alert"></p>
+
+        <div class="modal-actions">
+
+            <button type="button"
+                    id="cancelBtn"
+                    class="secondary-btn">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    id="saveIncidentBtn"
+                    class="action-btn">
+                Save Incident
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- INCIDENT DETAILS MODAL -->
+
+<dialog id="detailsModal" class="modal">
+
+    <div class="modal-header">
+
+        <h2>Incident Details</h2>
+
+        <button id="closeDetailsBtn"
+                class="close-btn"
+                aria-label="Close">
+            &times;
+        </button>
+
+    </div>
+
+    <div id="incidentDetails"
+         class="incident-details"></div>
+
+</dialog>
+
+{% endblock %}
+
+
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js">
+</script>
+
+<script src="{{ url_for('static', path='/js/dashboard.js') }}">
+</script>
+
+<script src="{{ url_for('static', path='/js/analytics.js') }}">
+</script>
+
+{% endblock %}
+

@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <section class="brand-panel">
+
+        <h2 class="logo">Resolve<span>AI</span></h2>
+
+        <div class="brand-content">
+
+            <p class="eyebrow">INTELLIGENT INCIDENT MANAGEMENT</p>
+
+            <h1>Resolve smarter.<br>Build better.</h1>
+
+            <p>
+                Manage application errors, track incidents
+                and discover intelligent troubleshooting
+                solutions.
+            </p>
+
+            <ul class="features">
+                <li>Secure incident management</li>
+                <li>Intelligent error classification</li>
+                <li>Actionable troubleshooting</li>
+            </ul>
+
+        </div>
+
+        <footer>ResolveAI · Developer Workspace</footer>
+
+    </section>
+
+    <section class="form-panel">
+
+        <div class="auth-card">
+
+            <h1>Welcome back</h1>
+
+            <p class="subtitle">
+                Sign in to your workspace.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+                <p id="message"
+                   class="message"
+                   role="alert"></p>
+
+                <button type="submit" class="primary-btn">
+                    Sign in
+                </button>
+
+            </form>
+
+            <p class="auth-link">
+                New to ResolveAI?
+                <a href="/register">Create account</a>
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', path='/js/auth.js') }}">
+</script>
+
+{% endblock %}

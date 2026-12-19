@@ -1,0 +1,50 @@
+# Environment
+.env
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Code quality
+.ruff_cache/
+
+# Generated reports
+reports/
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+venv313/
+venv312/
+venv/
+# Virtual environments
+venv/
+venv312/
+venv313/
+.venv/
+
+# Environment variables
+.env
+
+# Test reports
+coverage.xml
+test-results.xml
+htmlcov/
+.coverage
+.coverage.*
+
+# Temporary files
+requirements-backup-py310.txt
+reports/
+.ruff_cache/
+.pytest_cache/

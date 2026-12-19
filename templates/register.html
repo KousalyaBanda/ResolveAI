@@ -1,0 +1,137 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <section class="brand-panel">
+
+        <h2 class="logo">Resolve<span>AI</span></h2>
+
+        <div class="brand-content">
+
+            <p class="eyebrow">YOUR DEVELOPMENT WORKSPACE</p>
+
+            <h1>Better insights.<br>Faster resolutions.</h1>
+
+            <p>
+                Create your workspace and start managing
+                software incidents intelligently.
+            </p>
+
+            <ul class="features">
+                <li>Track application errors</li>
+                <li>Monitor incident severity</li>
+                <li>Discover suggested solutions</li>
+            </ul>
+
+        </div>
+
+        <footer>ResolveAI · Developer Workspace</footer>
+
+    </section>
+
+    <section class="form-panel">
+
+        <div class="auth-card">
+
+            <h1>Create account</h1>
+
+            <p class="subtitle">
+                Get started with ResolveAI.
+            </p>
+
+            <form id="registerForm">
+
+                <div class="form-group">
+
+                    <label for="name">Full name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        minlength="2"
+                        maxlength="100"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">Email address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="At least 8 characters"
+                        minlength="8"
+                        maxlength="128"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Re-enter password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+                <p id="message"
+                   class="message"
+                   role="alert"></p>
+
+                <button type="submit" class="primary-btn">
+                    Create account
+                </button>
+
+            </form>
+
+            <p class="auth-link">
+                Already have an account?
+                <a href="/login">Sign in</a>
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', path='/js/auth.js') }}">
+</script>
+
+{% endblock %}
