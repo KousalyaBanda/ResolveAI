@@ -1,0 +1,34 @@
+
+# Web framework and application server
+fastapi==0.162.5
+uvicorn==0.54.0
+starlette==1.7.0
+
+# Database
+SQLAlchemy==2.0.59
+PyMySQL==1.2.4
+
+# Environment configuration
+python-dotenv==1.2.4
+
+# Frontend templates
+Jinja2==3.1.6
+
+# Authentication and security
+pwdlib[argon2]==0.3.1
+argon2-cffi==25.1.0
+PyJWT==2.15.1
+
+# Request and data validation
+pydantic==2.14.4
+python-multipart==0.0.32
+email-validator==2.4.0
+dnspython==2.9.2
+
+# Machine learning and data processing
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.15.3
+joblib==1.6.0
+threadpoolctl==3.8.0
