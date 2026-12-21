@@ -79,3 +79,4 @@ tzdata==2026.6
 urllib3==2.8.1
 uvicorn==0.54.0
 wheel==0.48.0
+psycopg[binary]==3.3.10

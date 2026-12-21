@@ -56,3 +56,9 @@ reports/
 
 # Production virtual environment
 venv-prod/
+.neon
+node_modules/
+# Cloud environment secrets
+.env.cloud
+.env.cloud.*
+!.env.cloud.example
