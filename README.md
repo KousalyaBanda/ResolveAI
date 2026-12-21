@@ -16,9 +16,7 @@
 - **Application:** https://resolveai-7fzz.onrender.com
 - **API Documentation:** https://resolveai-7fzz.onrender.com/docs
 - **GitHub Repository:** https://github.com/KousalyaBanda/ResolveAI
-
-> The application is hosted on Render's free tier. The initial request may take 50 seconds or more after inactivity.
-
+- 
 ## Project Overview
 
 ResolveAI is a full-stack, AI-powered incident management and production support platform designed to help developers and technical support teams identify, classify, troubleshoot and manage software incidents.
