@@ -48,3 +48,11 @@ requirements-backup-py310.txt
 reports/
 .ruff_cache/
 .pytest_cache/
+
+# Docker secrets
+.env.docker
+.env.docker.*
+!.env.docker.example
+
+# Production virtual environment
+venv-prod/

@@ -1,0 +1,54 @@
+
+# Virtual environments
+venv/
+venv312/
+venv313/
+venv-prod/
+.venv/
+
+# Secrets
+.env
+.env.*
+
+# Git
+.git/
+.github/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Testing
+tests/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+test-results.xml
+
+# Development tools
+.ruff_cache/
+.vscode/
+
+# Logs and reports
+logs/
+reports/
+*.log
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+
+# Training dataset
+data/
+
+# Development requirements
+requirements-dev.txt
+requirements-ci.txt
+requirements-py313.txt
+requirements-backup-*.txt
